@@ -566,4 +566,4 @@ final fun generated_bridges/app_cash_redwood_protocol_PropertyTag_toKotlin(kotli
 final fun generated_bridges/app_cash_redwood_protocol_WidgetTag_toKotlin(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Int): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // generated_bridges/app_cash_redwood_protocol_WidgetTag_toKotlin|app_cash_redwood_protocol_WidgetTag_toKotlin(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?;kotlin.Int){}[0]
 
 // Targets: [js]
-final fun app.cash.redwood.protocol/__bridgeWarmUpHost2Js(): kotlin/Boolean // app.cash.redwood.protocol/__bridgeWarmUpHost2Js|__bridgeWarmUpHost2Js(){}[0]
+final fun app.cash.redwood.protocol/__bridgeWarmUpHost2Jsio_github_tret9_redwood__ffffffff9ab77a8a(): kotlin/Boolean // app.cash.redwood.protocol/__bridgeWarmUpHost2Jsio_github_tret9_redwood__ffffffff9ab77a8a|__bridgeWarmUpHost2Jsio_github_tret9_redwood__ffffffff9ab77a8a(){}[0]

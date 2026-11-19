@@ -8,6 +8,8 @@ buildscript {
     classpath libs.buildConfigPlugin
   }
   repositories {
+    // LOCAL TWEAK, do not push: see the note in the root build.gradle.
+    mavenLocal()
     mavenCentral()
     gradlePluginPortal()
     google()
@@ -16,6 +18,9 @@ buildscript {
 
 allprojects {
   repositories {
+    // LOCAL TWEAK, do not push: this is what :build-support resolves its own dependencies against,
+    // and it does not inherit the settings-level repository list.
+    mavenLocal()
     mavenCentral()
     google()
   }

@@ -2,6 +2,8 @@ pluginManagement {
   includeBuild('build-support/redwood-settings')
 
   repositories {
+    // LOCAL TWEAK, do not push: a locally published plugin must win over the published release.
+    mavenLocal()
     mavenCentral()
     google()
     gradlePluginPortal()
@@ -15,6 +17,10 @@ plugins {
 
 dependencyResolutionManagement {
   repositories {
+    // LOCAL TWEAK, do not push: mavenLocal() first, because the order decides which build of the
+    // same version is used -- a version published to a mirror is found in the mirror and
+    // mavenLocal() is then never consulted.
+    mavenLocal()
     mavenCentral()
     google()
   }

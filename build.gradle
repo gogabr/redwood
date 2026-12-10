@@ -12,6 +12,9 @@ buildscript {
     classpath 'app.cash.redwood:redwood-gradle-plugin'
   }
   repositories {
+    // LOCAL TWEAK, do not push: the buildscript classpath carries libs.zipline.gradlePlugin, and a
+    // buildscript { repositories } block is not the settings-level list, so it needs mavenLocal too.
+    mavenLocal()
     mavenCentral()
     google()
     gradlePluginPortal()

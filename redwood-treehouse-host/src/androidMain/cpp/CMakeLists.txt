@@ -29,6 +29,14 @@ target_link_options(redwood-bridge PRIVATE "-Wl,--export-dynamic")
 # Link against libhermesvmlean.so (from zipline-android AAR, path resolved via Maven).
 # AGP's packaging.jniLibs.excludes strips this from the AAR.
 set(HERMES_LIB "${HERMES_JNI_DIR}/${ANDROID_ABI}/libhermesvmlean.so")
-add_library(hermesvmlean SHARED IMPORTED)
-set_target_properties(hermesvmlean PROPERTIES IMPORTED_LOCATION "${HERMES_LIB}")
-target_link_libraries(redwood-bridge hermesvmlean log)
+if(EXISTS "${HERMES_LIB}")
+  add_library(hermesvmlean SHARED IMPORTED)
+  set_target_properties(hermesvmlean PROPERTIES IMPORTED_LOCATION "${HERMES_LIB}")
+  target_link_libraries(redwood-bridge hermesvmlean log)
+else()
+  set(HERMES_LIB "${HERMES_JNI_DIR}/${ANDROID_ABI}/libhermesvm.so")
+  add_library(hermesvm SHARED IMPORTED)
+  set_target_properties(hermesvm PROPERTIES IMPORTED_LOCATION "${HERMES_LIB}")
+  target_link_libraries(redwood-bridge hermesvm log)
+endif()
+

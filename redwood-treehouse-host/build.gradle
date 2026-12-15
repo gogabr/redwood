@@ -168,7 +168,7 @@ android {
 
   // Ensure bridge source files are generated before CMake configure.
   afterEvaluate {
-    tasks.matching { it.name.startsWith('buildCMake') || it.name.contains('ConfigureCMake') }.configureEach {
+    tasks.matching { it.name.startsWith('buildCMake') || it.name.startsWith('configureCMake') }.configureEach {
       dependsOn(extractHermesJni,
                 ':redwood-protocol-host:compileKotlinJvm',
                 ':redwood-protocol:compileKotlinJvm',
@@ -197,7 +197,7 @@ android {
 
   // Ensure bridge source files are generated before CMake configure.
   afterEvaluate {
-    tasks.matching { it.name.startsWith('buildCMake') || it.name.contains('ConfigureCMake') }.configureEach {
+    tasks.matching { it.name.startsWith('buildCMake') || it.name.startsWith('configureCMake') }.configureEach {
       dependsOn(extractHermesJni,
                 ':redwood-protocol-host:compileKotlinJvm',
                 ':redwood-protocol:compileKotlinJvm',

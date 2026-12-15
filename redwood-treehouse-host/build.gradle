@@ -162,7 +162,7 @@ android {
   }
   packaging {
     jniLibs {
-      excludes += ['**/libhermesvmlean.so']
+      excludes += ['**/libhermesvmlean.so', '**/libhermesvm.so']
     }
   }
 
